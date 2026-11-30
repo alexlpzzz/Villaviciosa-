@@ -99,7 +99,8 @@ main{padding:2px 16px calc(var(--nav-h) + var(--safe-b) + 18px);max-width:1180px
 .gchart rect{transform-box:fill-box;transform-origin:bottom;animation:barUp .55s var(--ease-out) both}
 .gchart .pt{animation:rise .4s var(--ease-out) both;animation-delay:.35s}
 .pitch.drop .token{animation:popIn .34s var(--ease-out) both}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;height:calc(var(--nav-h) + var(--safe-b));padding-bottom:var(--safe-b);background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);box-shadow:0 -4px 20px rgba(11,31,58,.06)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;height:calc(var(--nav-h) + var(--safe-b));padding-bottom:var(--safe-b);background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(7,1fr);box-shadow:0 -4px 20px rgba(11,31,58,.06)}
+@media (max-width:420px){nav.tabs button{font-size:10px;letter-spacing:-.01em}nav.tabs button .ti{font-size:21px}}
 nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--ink-3);font-size:11px;font-weight:500;transition:color .15s ease;position:relative}
 nav.tabs button .ti{font-size:22px}
 nav.tabs button.on{color:var(--navy-700)}
@@ -171,7 +172,7 @@ nav.tabs .desk-only{display:none}
 .scrollpad button .ti{font-size:22px}
 .scrollpad button:active{background:var(--navy-700)}
 @media (max-width:899px){.scrollpad{display:flex}}
-.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + var(--safe-b) + 14px);transform:translate(-50%,16px);opacity:0;background:var(--navy-900);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;box-shadow:var(--shadow-lg);transition:transform .22s var(--ease-out),opacity .22s ease;pointer-events:none;z-index:90;max-width:90vw;text-align:center}
+.toast{z-index:200!important;position:fixed;left:50%;bottom:calc(var(--nav-h) + var(--safe-b) + 14px);transform:translate(-50%,16px);opacity:0;background:var(--navy-900);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;box-shadow:var(--shadow-lg);transition:transform .22s var(--ease-out),opacity .22s ease;pointer-events:none;z-index:90;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (min-width:960px){.toast{bottom:24px}}
 .alerts{display:grid;gap:8px;margin:10px 0}
@@ -276,7 +277,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .token.rival .disc{background:var(--del);color:#fff}
 .token .name{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:calc(var(--tok,38px)*.33);letter-spacing:.02em;color:#fff;background:rgba(11,31,58,.78);padding:1px 7px;border-radius:6px;white-space:nowrap;max-width:calc(var(--tok,38px)*3);overflow:hidden;text-overflow:ellipsis}
 .token.lift{z-index:9}.token.lift .disc{transform:scale(1.14);box-shadow:0 14px 26px rgba(0,0,0,.5)}
-.ghost{position:fixed;z-index:95;pointer-events:none}
+.token.ghost{position:fixed;z-index:95;pointer-events:none}
 .hint{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;text-align:center;padding:20px;z-index:1}
 .hint span{font-family:"Barlow Condensed",sans-serif;font-size:19px;font-weight:600;color:#fff;background:rgba(11,31,58,.6);padding:10px 16px;border-radius:12px}
 .bench h3 .cnt{margin-left:auto;font-family:"Barlow",sans-serif;font-weight:500;font-size:13px;color:var(--ink-3)}
@@ -494,6 +495,103 @@ td.pl{cursor:pointer}td.pl:hover b{color:var(--navy-600)}
 .chat-sugs button{flex-shrink:0;padding:6px 11px;border-radius:999px;background:var(--purple-bg);color:var(--purple);font-size:13px;font-weight:500}
 .chat-in{display:flex;gap:8px;margin-top:8px}
 
+/* ── Físico ── */
+.fz-wrap{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.fz-table{border-collapse:collapse;width:100%}
+.fz-table th{font-size:13px;color:var(--ink-3);text-align:center;padding:6px 3px;border-bottom:2px solid var(--line);cursor:default;position:static}
+.fz-table th:first-child{text-align:left;position:sticky;left:0;z-index:2}
+.fz-table td{padding:5px 3px;text-align:center;vertical-align:top;white-space:nowrap}
+.fz-table td:first-child{text-align:left;z-index:1}
+.fz-sub td{background:var(--panel-2)!important;font-family:"Barlow Condensed",sans-serif;font-size:13px;font-weight:600;color:var(--navy-700);letter-spacing:.05em;text-transform:uppercase;padding:6px 8px;vertical-align:middle}
+.fz-sub td:first-child{position:static}
+.fz-sublbl{position:sticky;left:8px}
+.fz-pcell{padding:7px 8px 5px 2px!important;min-width:90px;max-width:112px;box-shadow:6px 0 6px -6px rgba(11,31,58,.18)}
+.fz-pn{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fz-meta{display:flex;gap:6px;align-items:baseline;margin-top:1px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.fz-total{font-weight:600;color:var(--ink-2)}
+.fz-delta{font-weight:700;font-size:12.5px;font-variant-numeric:tabular-nums}
+.fz-delta.up{color:var(--ok)}.fz-delta.down{color:var(--bad)}.fz-delta.eq{color:var(--ink-3)}
+input.fz-in{width:50px;padding:7px 2px;text-align:center;font-weight:600;font-size:14px;border-radius:8px;font-variant-numeric:tabular-nums}
+input.fz-in.bad{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.fz-split{display:block;font-size:11px;color:var(--ink-3);margin-top:2px;min-height:13px;font-variant-numeric:tabular-nums}
+.fz-sumrow{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:600;margin-top:10px}
+.fz-hint{font-size:13px;color:var(--ink-2);line-height:1.5}
+.fz-subbox{border:1px solid var(--line-soft);border-radius:12px;padding:10px;margin-top:10px;background:var(--panel-2)}
+.fz-subgrid{display:grid;grid-template-columns:1fr 84px 42px;gap:6px;align-items:end}
+.fz-pchip{display:inline-flex;align-items:center;gap:2px;padding:4px 4px 4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:13px;font-weight:600;margin:0 4px 4px 0}
+.fz-pchip button{color:var(--ink-3);font-size:16px;line-height:1;padding:0 5px}
+.fz-pchip button:hover{color:var(--bad)}
+.fz-gogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.fz-gobtn{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:var(--navy-900);color:#fff;text-align:left;min-height:64px}
+.fz-gobtn .ti{font-size:28px;color:var(--accent)}
+.fz-gobtn b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:20px;line-height:1.1}
+.fz-gobtn small{color:rgba(255,255,255,.65);font-size:12.5px}
+.fz-gobtn:disabled{opacity:.4}
+.fz-crono{border:2px solid var(--navy-700)}
+.fz-crono .fz-gobtn{min-height:78px}
+.fz-tables{margin-top:12px}
+.fz-tables>summary{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:14px 16px;box-shadow:var(--shadow-sm);font-family:"Barlow Condensed",sans-serif;font-size:19px;font-weight:600;color:var(--ink);gap:8px;flex-wrap:wrap}
+.fz-tables>summary .ti{color:var(--navy-600);font-size:18px}
+.fz-tables>summary small{font-family:"Barlow",sans-serif;font-size:12.5px;font-weight:400;color:var(--ink-3);flex-basis:100%;padding-left:22px}
+.fz-tables[open]>summary{margin-bottom:12px}
+.fz-live{position:fixed;inset:0;z-index:150;background:var(--navy-900);color:#fff;display:none}
+.fz-live.on{display:block}
+.lv-inner{display:flex;flex-direction:column;height:100%;max-width:760px;margin:0 auto}
+.lv-top{padding:calc(10px + var(--safe-t)) 14px 6px;display:flex;align-items:center;gap:12px}
+.lv-title{flex:1;min-width:0;font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;line-height:1.1}
+.lv-title small{display:block;font-family:"Barlow",sans-serif;font-weight:500;font-size:12.5px;color:rgba(255,255,255,.6);margin-top:2px}
+.lv-iconbtn{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff;flex-shrink:0}
+.lv-iconbtn .ti{font-size:22px}
+.lv-clock{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:62px;line-height:1;text-align:center;font-variant-numeric:tabular-nums;padding:2px 0}
+.lv-clock small{font-size:30px;opacity:.6}
+.lv-clock.cd{color:var(--accent);font-size:84px}
+.lv-status{margin:4px 14px 10px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.09);text-align:center;font-weight:600;font-size:15px;min-height:40px}
+.lv-status.soon{background:rgba(255,201,64,.18);color:var(--accent)}
+.lv-status.go{background:var(--accent);color:var(--accent-ink);font-size:18px;font-family:"Barlow Condensed",sans-serif;font-weight:700}
+.lv-body{flex:1;min-height:0;overflow-y:auto;background:var(--bg);color:var(--ink);border-radius:20px 20px 0 0;padding:12px 12px 16px;-webkit-overflow-scrolling:touch}
+.lv-sub h4{display:flex;align-items:baseline;justify-content:space-between;margin:2px 2px 7px;color:var(--ink);font-size:16px}
+.lv-sub h4 small{font-family:"Barlow",sans-serif;font-weight:500;font-size:12.5px;color:var(--ink-3)}
+.lv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:7px;margin-bottom:10px}
+.lv-tile{min-height:78px;min-width:0;border-radius:14px;background:var(--panel);border:2px solid var(--navy-600);padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:var(--shadow-sm);touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:var(--ink)}
+.lv-tile:active{transform:scale(.96)}
+.lv-name{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:19px;line-height:1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lv-dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.lv-dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.lv-dots i.on{background:var(--navy-600)}
+.lv-info{font-size:13px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.lv-tile.wait{border-color:var(--line);background:var(--panel-2);color:var(--ink-3)}
+.lv-tile.wait .lv-info{color:var(--warn)}
+.lv-tile.done{border-color:var(--ok);background:var(--ok-bg)}
+.lv-tile.done .lv-dots i.on{background:var(--ok)}
+.lv-tile.done .lv-info{color:var(--ok);font-weight:700}
+.lv-tile.flash{animation:lvFlash .5s ease}
+@keyframes lvFlash{0%{background:var(--accent);transform:scale(.93)}100%{transform:none}}
+.lv-tile.nope{animation:lvNope .35s ease}
+@keyframes lvNope{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.lv-bar{display:flex;gap:8px;padding:10px 12px calc(10px + var(--safe-b));background:var(--panel);border-top:1px solid var(--line)}
+.lv-bar .btn{flex:1 1 0;min-width:0;justify-content:center;min-height:50px;font-size:15px;overflow:hidden}
+.lv-bar #lvUndo{flex-grow:1.6}
+.lv-bar .btn:disabled{opacity:.4}
+.lv-bar #lvUndo span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lv-dep{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 14px 12px;min-height:58px;border-radius:14px;background:#fff;color:var(--navy-900);font-family:"Barlow Condensed",sans-serif;font-size:23px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.lv-dep .ti{font-size:24px;color:var(--bad)}
+.lv-dep.soon{background:var(--accent);color:var(--accent-ink);animation:lvPulse 1s ease-in-out infinite}
+.lv-dep:disabled{opacity:.45;animation:none}
+@keyframes lvPulse{50%{box-shadow:0 0 0 6px rgba(255,201,64,.35),0 6px 18px rgba(0,0,0,.25)}}
+.lv-ready{padding-top:20px}
+.lv-play{width:150px;height:150px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;margin:6px auto 12px;box-shadow:0 14px 34px rgba(11,31,58,.3)}
+.lv-play .ti{font-size:76px;margin-left:8px}
+.lv-plan{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line-soft);border-radius:12px;padding:10px 12px;margin-top:8px}
+.lv-plan b{font-family:"Barlow Condensed",sans-serif;font-size:24px;min-width:48px;color:var(--navy-700)}
+.lv-plan span{font-weight:600;display:block}.lv-plan small{color:var(--ink-3);font-size:13px}
+.lv-endh{text-align:center;padding:10px 0 14px}.lv-endh .ti{font-size:40px;color:var(--ok)}.lv-endh b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:24px}.lv-endh span{color:var(--ink-2);font-size:14px}
+.lv-sumrow{display:grid;grid-template-columns:1fr auto 64px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-soft);font-variant-numeric:tabular-nums}
+.lv-sumrow:last-child{border-bottom:0}.lv-sumrow span:last-child{text-align:right}
+.fz-pill{position:fixed;left:12px;bottom:calc(var(--nav-h) + var(--safe-b) + 12px);z-index:45;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:10px 15px;font-weight:700;display:none;align-items:center;gap:7px;box-shadow:var(--shadow-lg);font-variant-numeric:tabular-nums}
+.fz-pill.on{display:inline-flex}.fz-pill .ti{font-size:18px}
+@media (min-width:960px){.fz-pill{bottom:20px}}
+.fz-spark{display:block;margin:0 auto}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -516,11 +614,13 @@ td.pl{cursor:pointer}td.pl:hover b{color:var(--navy-600)}
     <button data-screen="partidos"><i class="ti ti-ball-football"></i>Partidos</button>
     <button data-screen="stats"><i class="ti ti-chart-bar"></i>Stats</button>
     <button data-screen="asistencia"><i class="ti ti-calendar-check"></i>Asistencia</button>
+    <button data-screen="fisico"><i class="ti ti-run"></i>Físico</button>
     <button data-screen="mas" id="masBtn"><i class="ti ti-dots"></i>Más</button>
     <button data-screen="rivales" class="desk-only"><i class="ti ti-shield-half"></i>Rivales</button>
     <button data-screen="objetivos" class="desk-only"><i class="ti ti-target"></i>Objetivos</button>
   </nav>
   <div class="more-menu" id="moreMenu">
+
     <button data-screen="rivales"><i class="ti ti-shield-half"></i>Rivales</button>
     <button data-screen="objetivos"><i class="ti ti-target"></i>Objetivos</button>
   </div>
@@ -600,6 +700,12 @@ td.pl{cursor:pointer}td.pl:hover b{color:var(--navy-600)}
       <div id="attList" style="margin-top:12px"></div>
     </section>
 
+    <section class="screen" id="s-fisico">
+      <div class="head"><div><h1 id="fz-title">Físico</h1><p>Vueltas por subgrupos con crono: apunta los tiempos y mira quién mejora.</p></div>
+        <div class="tog" id="fzTabs"><button data-t="sesiones" class="on">Días</button><button data-t="evolucion">Evolución</button><button data-t="grupos">Grupos</button></div></div>
+      <div id="fisico-content"></div>
+    </section>
+
     <section class="screen" id="s-rivales">
       <div class="head"><div><h1>Rivales</h1><p>Sistema, jugadores a vigilar y notas de cada rival.</p></div><button class="btn" id="newRival"><i class="ti ti-plus"></i>Nuevo rival</button></div>
       <div class="list" id="rivalList"></div>
@@ -676,7 +782,7 @@ const FORM={
 };
 
 /* ═══════════════ Estado ═══════════════ */
-const emptyTeam=()=>({players:[],matches:[],objetivos:[],rivales:[],alineaciones:[],attendance:{},fichas:{},matchNotes:{}});
+const emptyTeam=()=>({players:[],matches:[],objetivos:[],rivales:[],alineaciones:[],fisicoSessions:[],fisico:null,fisicoLoaded:false,attendance:{},fichas:{},matchNotes:{}});
 const D={alev:emptyTeam(),benj:emptyTeam()};
 let team=localStorage.getItem('vestuario-team')||'benj', screen='pizarra', unsubs=[];
 const T=()=>D[team], cfg=()=>TEAMS[team];
@@ -713,12 +819,13 @@ async function init(){
 function subscribe(){
   unsubs.forEach(u=>u()); unsubs=[];
   for(const t of Object.keys(TEAMS)){
-    for(const c of ['players','matches','objetivos','rivales','alineaciones']){
+    for(const c of ['players','matches','objetivos','rivales','alineaciones','fisicoSessions']){
       unsubs.push(onSnapshot(collection(db,'teams',t,c),snap=>{ D[t][c]=snap.docs.map(d=>({...d.data(),_id:d.id})); if(t===team) render(); sync('ok','Sincronizado'); },()=>sync('err','Error de sincronización')));
     }
     for(const [d,k] of [['attendance','attendance'],['fichas','fichas'],['matchNotes','matchNotes']]){
       unsubs.push(onSnapshot(doc(db,'teams',t,d,'data'),snap=>{ D[t][k]=snap.exists()?snap.data():{}; if(t===team&&['asistencia','stats','plantilla'].includes(screen)) render(); },()=>{}));
     }
+    unsubs.push(onSnapshot(doc(db,'teams',t,'fisico','config'),snap=>{ D[t].fisico=snap.exists()?snap.data():null; D[t].fisicoLoaded=true; if(t===team&&screen==='fisico') render(); },()=>{}));
   }
 }
 
@@ -732,7 +839,7 @@ function go(s){ screen=s; $('#moreMenu').classList.remove('on');
   render(); window.scrollTo({top:0}); }
 $$('nav.tabs button, #moreMenu button').forEach(b=>b.addEventListener('click',()=>{ if(b.dataset.screen==='mas'){ $('#moreMenu').classList.toggle('on'); return; } go(b.dataset.screen); }));
 document.addEventListener('click',e=>{ if(!e.target.closest('#moreMenu')&&!e.target.closest('#masBtn')) $('#moreMenu').classList.remove('on'); });
-$$('.seg button').forEach(b=>b.addEventListener('click',()=>{ team=b.dataset.team; localStorage.setItem('vestuario-team',team); render(); }));
+$$('.seg button').forEach(b=>b.addEventListener('click',()=>{ team=b.dataset.team; localStorage.setItem('vestuario-team',team); fzOnTeam(); render(); }));
 let pendingRender=false;
 function measureTop(){ const h=$('.top')?.offsetHeight||58; document.documentElement.style.setProperty('--top-h',h+'px'); }
 addEventListener('resize',measureTop); addEventListener('orientationchange',()=>setTimeout(measureTop,120));
@@ -741,7 +848,7 @@ function render(){
   measureTop();
   $$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.team===team));
   renderAlerts();
-  ({pizarra:renderPizarra,plantilla:renderRoster,partidos:renderMatches,stats:renderStats,asistencia:renderAtt,rivales:renderRivals,objetivos:renderObj})[screen]?.();
+  ({pizarra:renderPizarra,plantilla:renderRoster,partidos:renderMatches,stats:renderStats,asistencia:renderAtt,rivales:renderRivals,objetivos:renderObj,fisico:renderFisico})[screen]?.();
 }
 
 /* ═══════════════ Sheet genérico ═══════════════ */
@@ -758,16 +865,19 @@ dlg.addEventListener('cancel',e=>{ e.preventDefault(); closeSheet(); });
 const BK_KEEP=8, BK_MAX=700000;
 const bkRef=id=>doc(db,'backups',id);
 async function bkIndex(){ try{ const d=await getDoc(bkRef('index')); return d.exists()?(d.data().list||[]):[]; }catch(e){ return []; } }
-function snapshotJSON(){ return JSON.stringify({fecha:todayISO(),ts:Date.now(),teams:D}); }
+const FZ_KEYS=['fisico','fisicoSessions','fisicoLoaded'];
+function snapshotJSON(){ const teams={}; for(const t of Object.keys(D)){ const x={...D[t]}; FZ_KEYS.forEach(k=>delete x[k]); teams[t]=x; } return JSON.stringify({fecha:todayISO(),ts:Date.now(),teams}); }
+function snapshotFzJSON(){ const teams={}; for(const t of Object.keys(D)) teams[t]={fisico:D[t].fisico||null,fisicoSessions:D[t].fisicoSessions||[]}; return JSON.stringify(teams); }
 async function makeBackup(tipo){
-  const payload=snapshotJSON();
+  const payload=snapshotJSON(), fzPayload=snapshotFzJSON();
   if(payload.length>BK_MAX) throw new Error('demasiados datos para una copia automática');
   const id='b'+Date.now(), fecha=todayISO();
   await setDoc(bkRef(id),{fecha,ts:Date.now(),tipo,bytes:payload.length,data:payload});
-  const list=[{id,fecha,ts:Date.now(),tipo,bytes:payload.length},...(await bkIndex())];
+  let fz=false; if(fzPayload.length<=BK_MAX){ await setDoc(bkRef(id+'f'),{fecha,ts:Date.now(),bytes:fzPayload.length,data:fzPayload}); fz=true; }
+  const list=[{id,fecha,ts:Date.now(),tipo,bytes:payload.length+(fz?fzPayload.length:0),fz},...(await bkIndex())];
   const keep=list.slice(0,BK_KEEP), drop=list.slice(BK_KEEP);
   await setDoc(bkRef('index'),{list:keep});
-  for(const d of drop){ try{ await deleteDoc(bkRef(d.id)); }catch(e){} }
+  for(const d of drop){ try{ await deleteDoc(bkRef(d.id)); }catch(e){} if(d.fz){ try{ await deleteDoc(bkRef(d.id+'f')); }catch(e){} } }
   lastSave=new Date(); return keep;
 }
 async function weeklyBackup(){
@@ -788,22 +898,29 @@ async function restoreBackup(id){
   const snap=JSON.parse(d.data().data);
   for(const t of Object.keys(TEAMS)){
     const x=snap.teams?.[t]; if(!x) continue;
-    for(const c of ['players','matches','objetivos','rivales','alineaciones']){
+    for(const c of ['players','matches','objetivos','rivales','alineaciones','fisicoSessions']){
       for(const row of (x[c]||[])){ const {_id,...rest}=row; await setDoc(doc(db,'teams',t,c,_id),rest); }
     }
     for(const [k,name] of [['attendance','attendance'],['fichas','fichas'],['matchNotes','matchNotes']]){
       if(x[k]) await setDoc(doc(db,'teams',t,name,'data'),x[k]);
     }
+    if(x.fisico) await setDoc(doc(db,'teams',t,'fisico','config'),x.fisico);
   }
+  // físico (va en un documento aparte desde que existe la sección)
+  try{ const f=await getDoc(bkRef(id+'f'));
+    if(f.exists()){ const fz=JSON.parse(f.data().data);
+      for(const t of Object.keys(TEAMS)){ const x=fz[t]; if(!x) continue;
+        for(const row of (x.fisicoSessions||[])){ const {_id,...rest}=row; await setDoc(doc(db,'teams',t,'fisicoSessions',_id),rest); }
+        if(x.fisico) await setDoc(doc(db,'teams',t,'fisico','config'),x.fisico); } } }catch(e){ console.warn('Copia sin físico',e); }
 }
 
 /* ═══════════════ Datos y copia de seguridad ═══════════════ */
 function openData(){
-  const count=t=>{ const x=D[t]; return `${x.players.length} jugadores · ${x.matches.length} partidos · ${x.rivales.length} rivales · ${x.objetivos.length} objetivos`; };
+  const count=t=>{ const x=D[t]; return `${x.players.length} jugadores · ${x.matches.length} partidos · ${x.rivales.length} rivales · ${x.objetivos.length} objetivos · ${(x.fisicoSessions||[]).length} días de físico`; };
   const st=$('#syncDot').className.includes('ok')?'<span class="tag ok">Conectado</span>':$('#syncDot').className.includes('err')?'<span class="tag bad">Con problemas</span>':'<span class="tag warn">Conectando</span>';
   openSheet('Datos del equipo',`
     <div class="card"><h3><i class="ti ti-cloud"></i>Estado ${st}</h3>
-      <p class="muted" style="margin-top:8px">Todo lo que guardas —plantilla, fichas, partidos, asistencia, rivales, objetivos y alineaciones— se guarda en la base de datos del club, no en este móvil. Tu compañero lo ve al instante en su pantalla, y sigue ahí aunque cambiemos el código de la web.</p>
+      <p class="muted" style="margin-top:8px">Todo lo que guardas —plantilla, fichas, partidos, asistencia, físico, rivales, objetivos y alineaciones— se guarda en la base de datos del club, no en este móvil. Tu compañero lo ve al instante en su pantalla, y sigue ahí aunque cambiemos el código de la web.</p>
       <p class="faint" style="font-size:13px;margin-top:8px">Lo único que es de cada uno es la posición de las fichas en la pizarra. Para pasarle un once, guárdalo en <b>Alineaciones</b> o mándale la imagen.</p>
       ${lastSave?`<p class="faint" style="font-size:13px;margin-top:8px">Último guardado: ${lastSave.toLocaleTimeString('es-ES')}</p>`:''}
       ${lastError?`<p style="font-size:13px;margin-top:8px;color:var(--bad)">Último error: ${esc(lastError)}${lastError==='permission-denied'?' · revisa las reglas de Firestore':''}</p>`:''}
@@ -1655,6 +1772,541 @@ function renderObj(){
     $$('#objList [data-x]').forEach(b=>b.onclick=()=>{ if(confirm('¿Eliminar este objetivo?')) write(()=>deleteDoc(tdoc('objetivos',b.dataset.x)),'Eliminado'); });
   }
 }
+
+/* ═══════════════ FÍSICO ═══════════════ */
+// teams/{t}/fisico/config  → {vueltas, active, versions:[{id, nombre, ts, groups:[{name, subs:[{name, offset(seg), players:[id]}]}]}], avisos:[nombres no encontrados]}
+// teams/{t}/fisicoSessions → {fecha, vueltas, versionId, versionName, groups (foto de los grupos ese día), results:{pid:[crono en seg al acabar cada vuelta]}, ts}
+const FZ_SEED={
+  alev:{vueltas:5,groups:[
+    {name:'Grupo 1',subs:[{name:'Subgrupo 1',offset:0,names:['Héctor','Dani','Buitre','Manu']},{name:'Subgrupo 2',offset:20,names:['Jorge','Mateo','Adri','Pablo']},{name:'Subgrupo 3',offset:40,names:['Moral','Luis','Lucas','Martín']}]},
+    {name:'Grupo 2',subs:[{name:'Subgrupo 1',offset:0,names:['Sancho','Julián','Christian']},{name:'Subgrupo 2',offset:20,names:['Alvarito','Pichu','Andrey']},{name:'Subgrupo 3',offset:40,names:['Diery','Alberto','Uriel','César','Diego','Marcos']}]}]},
+  benj:{vueltas:4,groups:[
+    {name:'Grupo 1',subs:[{name:'Subgrupo 1',offset:0,names:['Fedde','Vicente','Alonso','Thiago','Pablito']},{name:'Subgrupo 2',offset:20,names:['Ian','Alexander','Unai']}]},
+    {name:'Grupo 2',subs:[{name:'Subgrupo 1',offset:0,names:['Nacho','Luca','Muñoz']},{name:'Subgrupo 2',offset:20,names:['Rodri','Mateo','Marco','Álvaro']}]}]}
+};
+const FZ_MIN_LAP=4;                  // s · dos toques al mismo jugador más seguidos que esto se ignoran (toque doble)
+const FZ_LIVE_KEY='vestuario-fz-live';
+let fzTab='sesiones',fzSelId=null,fzDraft=null,fzDraftDirty=false,fzDirty=false,fzVerSel=null;
+const fzSeeding={};
+function fzOnTeam(){ fzSelId=null; fzDraftDirty=false; fzVerSel=null; }
+
+const fzNorm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const fzCap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const fzShortDate=f=>fzCap(new Date(f+'T12:00:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}).replace(',',''));
+const fzLongDate=f=>fzCap(new Date(f+'T12:00:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}));
+// "123" → 1:23 · "45" o "75" → segundos · "1:23", "1.23", "1,23" → 1:23
+function fzParse(str){
+  str=String(str??'').trim(); if(!str) return null;
+  let m,s; const sep=str.match(/^(\d+)\s*[:.,']\s*(\d{1,2})$/);
+  if(sep){m=+sep[1];s=+sep[2];}
+  else if(/^\d+$/.test(str)){const n=+str; if(str.length<=2) return n; m=Math.floor(n/100);s=n%100;}
+  else return NaN;
+  if(s>=60) return NaN;
+  return m*60+s;
+}
+function fzFmt(sec,dec){
+  if(sec==null||isNaN(sec)) return '–';
+  const neg=sec<0; sec=Math.abs(sec);
+  let m=Math.floor(sec/60), s=sec-m*60, ss=dec?s.toFixed(1):String(Math.round(s));
+  if(parseFloat(ss)>=60){m++;ss=dec?'0.0':'0';}
+  if(parseFloat(ss)<10) ss='0'+ss;
+  return (neg?'−':'')+m+':'+ss;
+}
+
+/* ── configuración y versiones de grupos ── */
+function fzNormCfg(raw){
+  if(!raw) return null;
+  if(Array.isArray(raw.versions)&&raw.versions.length) return {vueltas:raw.vueltas||4,active:raw.versions.some(v=>v.id===raw.active)?raw.active:raw.versions[0].id,versions:raw.versions,avisos:raw.avisos||[]};
+  if(Array.isArray(raw.groups)) return {vueltas:raw.vueltas||4,active:'v1',versions:[{id:'v1',nombre:'Grupos iniciales',ts:Date.now(),groups:raw.groups}],avisos:raw.avisos||[]};
+  return null;
+}
+const fzCfg=()=>fzNormCfg(T().fisico);
+const fzActive=c=>c?(c.versions.find(v=>v.id===c.active)||c.versions[0]):null;
+const fzHasPlayers=c=>{ const v=fzActive(c); return !!v&&(v.groups||[]).some(g=>(g.subs||[]).some(s=>(s.players||[]).length)); };
+function fzBuildSeed(t){
+  const seed=FZ_SEED[t], ps=D[t].players, used=new Set(), miss=[];
+  const find=nm=>{ const n=fzNorm(nm), c=ps.filter(p=>!used.has(p._id));
+    return c.find(p=>fzNorm(p.apodo)===n)||c.find(p=>fzNorm((p.nombre||'').split(' ')[0])===n)||c.find(p=>fzNorm(p.nombre)===n)||c.find(p=>fzNorm(p.nombre).split(/\s+/).includes(n)); };
+  const groups=seed.groups.map(g=>({name:g.name,subs:g.subs.map(s=>({name:s.name,offset:s.offset,
+    players:s.names.map(nm=>{ const p=find(nm); if(p){ used.add(p._id); return p._id; } miss.push(nm); return null; }).filter(Boolean)}))}));
+  return {vueltas:seed.vueltas,active:'v1',versions:[{id:'v1',nombre:'Grupos iniciales',ts:Date.now(),groups}],avisos:miss};
+}
+// Los grupos de la hoja se crean solos la primera vez (cuando ya ha cargado la plantilla y no hay configuración)
+function fzEnsureSeed(t){
+  const x=D[t]; if(!x.fisicoLoaded||x.fisico||!x.players.length||fzSeeding[t]) return;
+  fzSeeding[t]=true; const c=fzBuildSeed(t); x.fisico=c;
+  const ref=doc(db,'teams',t,'fisico','config');
+  write(async()=>{ const d=await getDoc(ref); if(d.exists&&d.exists()){ x.fisico=d.data(); return; } await setDoc(ref,c); },'Grupos de físico listos');
+}
+const fzSessions=()=>[...(T().fisicoSessions||[])].sort((a,b)=>a.fecha===b.fecha?(a.ts||0)-(b.ts||0):(a.fecha<b.fecha?-1:1));
+function fzOffset(sess,pid){
+  for(const g of sess.groups||[]) for(const s of g.subs||[]) if((s.players||[]).some(x=>x.id===pid)){ const real=sess.salida?.[pid]; return real!=null?real:(s.offset||0); }
+  return null;
+}
+function fzSubLabel(sess,s){ const r=(s.players||[]).map(p=>sess.salida?.[p.id]).find(v=>v!=null); return r!=null?`salió en ${fzFmt(r)}`:`sale en ${fzFmt(s.offset||0)}`; }
+function fzSnapshot(){
+  const v=fzActive(fzCfg()); if(!v) return {groups:[]};
+  return {versionId:v.id,versionName:v.nombre,groups:(v.groups||[]).map(g=>({name:g.name,subs:(g.subs||[]).map(s=>({name:s.name,offset:s.offset||0,
+    players:(s.players||[]).map(byId).filter(Boolean).map(p=>({id:p._id,name:short(p)}))}))}))};
+}
+
+/* ── cálculo ── */
+// Un jugador en un día: parciales por vuelta, total (desde que sale su subgrupo) y ritmo medio
+function fzCalc(sess,pid){
+  const n=sess.vueltas||0, off=fzOffset(sess,pid)??0, arr=(sess.results||{})[pid]||[];
+  let prev=off, prevOk=true, complete=n>0; const splits=[], bad=[];
+  for(let i=0;i<n;i++){
+    const v=arr[i];
+    if(v==null){ splits.push(null); bad.push(false); prevOk=false; complete=false; continue; }
+    const isBad=v<=prev; bad.push(isBad); if(isBad) complete=false;
+    splits.push(prevOk&&!isBad?v-prev:null);
+    if(!isBad) prev=v; prevOk=!isBad;
+  }
+  const total=complete?arr[n-1]-off:null;
+  return {n,off,splits,bad,complete,total,ritmo:total!=null?total/n:null};
+}
+function fzPrev(sess,pid){
+  const ss=fzSessions(), idx=ss.findIndex(x=>x._id===sess._id);
+  for(let i=idx-1;i>=0;i--){ if(fzOffset(ss[i],pid)===null) continue; const c=fzCalc(ss[i],pid); if(c.complete) return {...c,sess:ss[i]}; }
+  return null;
+}
+// Mismas vueltas → compara tiempo total. Distintas vueltas → compara ritmo por vuelta.
+const fzDelta=(cur,prev)=>(!cur.complete||!prev)?null:(prev.n===cur.n?{d:cur.total-prev.total,per:false}:{d:cur.ritmo-prev.ritmo,per:true});
+function fzDeltaHTML(dl,prev){
+  if(!dl) return '<span class="fz-delta eq">–</span>';
+  const cls=dl.d<-0.4?'up':dl.d>0.4?'down':'eq', a=Math.abs(dl.d);
+  const txt=a<0.5?'=':(dl.d<0?'−':'+')+(dl.per?a.toFixed(1)+'s/v':(a<60?Math.round(a)+'s':fzFmt(a)));
+  const tip=`vs ${fzShortDate(prev.sess.fecha)}: ${prev.n} vueltas en ${fzFmt(prev.total)} (${fzFmt(prev.ritmo,1)} por vuelta)`;
+  return `<span class="fz-delta ${cls}" title="${esc(tip)}">${txt}</span>`;
+}
+function fzSeries(pid){ return fzSessions().map(s=>{ if(fzOffset(s,pid)===null) return null; const c=fzCalc(s,pid); return c.complete?{fecha:s.fecha,n:c.n,total:c.total,ritmo:c.ritmo}:null; }).filter(Boolean); }
+
+/* ── pintado ── */
+function fzTyping(){ const a=document.activeElement; return !!a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&!!a.closest('#s-fisico'); }
+function renderFisico(force){
+  if(force!==true&&fzTyping()){ fzDirty=true; return; }
+  fzDirty=false; fzEnsureSeed(team);
+  $('#fz-title').textContent=`Físico · ${cfg().label}`;
+  $$('#fzTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===fzTab));
+  $('#fisico-content').innerHTML=fzTab==='sesiones'?fzSesionesHTML():fzTab==='evolucion'?fzEvolucionHTML():fzGruposHTML();
+}
+$('#s-fisico').addEventListener('focusout',()=>setTimeout(()=>{ if(fzDirty&&!fzTyping()&&screen==='fisico') renderFisico(true); },60));
+$$('#fzTabs button').forEach(b=>b.onclick=()=>{ fzTab=b.dataset.t; renderFisico(true); });
+
+function fzSesionesHTML(){
+  const c=fzCfg(), ss=fzSessions(), av=fzActive(c);
+  const lastV=ss.length?ss[ss.length-1].vueltas:(c?.vueltas||FZ_SEED[team].vueltas);
+  let h='';
+  if(fzL&&['count','run'].includes(fzL.phase)) h+=`<div class="alert warn" style="margin-top:0"><i class="ti ti-stopwatch"></i><span style="flex:1">Hay un crono en marcha (${esc(fzL.gname)}).</span><button class="btn accent sm" onclick="fzLiveOpen()">Volver al crono</button></div>`;
+  h+=`<div class="card"><h3><i class="ti ti-calendar-plus"></i>Nuevo día de físico${av?`<small>grupos: ${esc(av.nombre)}</small>`:''}</h3>
+    ${fzHasPlayers(c)?'':`<div class="alert info" style="margin-top:10px"><i class="ti ti-info-circle"></i><span>${T().players.length?'Revisa los grupos en la pestaña <b>Grupos</b>.':'Añade a los jugadores en Plantilla y aquí aparecerán sus grupos.'}</span></div>`}
+    <div class="grid2" style="margin-top:10px"><div><label class="f">Fecha</label><input type="date" id="fzNewF" value="${todayISO()}"></div><div><label class="f">Vueltas</label><input type="number" inputmode="numeric" id="fzNewV" min="1" max="30" value="${lastV}"></div></div>
+    <button class="btn block" style="margin-top:10px" onclick="fzCreateSession()"><i class="ti ti-plus"></i>Crear día</button></div>`;
+  if(!ss.length) return h+`<div class="empty" style="margin-top:12px"><i class="ti ti-run"></i><b>Todavía no hay días de físico</b>Crea el día y usa el crono en directo para apuntar las vueltas.</div>`;
+  if(!fzSelId||!ss.some(s=>s._id===fzSelId)) fzSelId=ss[ss.length-1]._id;
+  const sess=ss.find(s=>s._id===fzSelId), n=sess.vueltas||0;
+  h+=`<div class="chipbar" style="margin-top:12px">${[...ss].reverse().map(s=>`<button class="chip${s._id===fzSelId?' on':''}" onclick="fzSelect('${s._id}')">${fzShortDate(s.fecha)}<span style="font-family:Barlow,sans-serif;font-weight:500;font-size:12px;opacity:.75">${s.vueltas}v</span></button>`).join('')}</div>`;
+  let up=0,down=0,done=0,tot=0;
+  (sess.groups||[]).forEach(g=>(g.subs||[]).forEach(s=>(s.players||[]).forEach(pl=>{ tot++; const k=fzCalc(sess,pl.id); if(k.complete) done++; const dl=fzDelta(k,fzPrev(sess,pl.id)); if(dl){ if(dl.d<-0.4) up++; else if(dl.d>0.4) down++; } })));
+  // crono en directo (lo primero del día)
+  const groupsBtns=(sess.groups||[]).map((g,gi)=>{ const ids=(g.subs||[]).flatMap(x=>(x.players||[]).map(p=>p.id)); const dn=ids.filter(id=>fzCalc(sess,id).complete).length;
+      return `<button class="fz-gobtn" onclick="fzLivePrepare(${gi})"${ids.length?'':' disabled'}><i class="ti ti-player-play-filled"></i><span><b>Cronometrar ${esc(g.name)}</b><small>${ids.length} jugadores${dn?` · ${dn} ya con tiempo`:''}</small></span></button>`; }).join('');
+  h+=`<div class="card fz-crono"><h3><i class="ti ti-stopwatch"></i>Crono · ${fzLongDate(sess.fecha)}</h3>
+    <div class="fz-gogrid">${groupsBtns}</div>
+    <p class="fz-hint" style="margin-top:10px">Pulsa «Salida» cuando salga cada subgrupo y <b>toca el nombre de cada jugador cuando pase por meta</b>: el tiempo de la vuelta se apunta solo.</p></div>`;
+  h+=`<div class="card"><h3><i class="ti ti-calendar-event"></i>${fzLongDate(sess.fecha)}${sess.versionName?`<small>${esc(sess.versionName)}</small>`:''}</h3>
+    <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:10px">
+      <span class="muted" style="font-weight:600;font-size:14px">Vueltas</span>
+      <div class="stepper"><button onclick="fzSetVueltas(-1)" aria-label="Una vuelta menos">−</button><b>${n}</b><button onclick="fzSetVueltas(1)" aria-label="Una vuelta más">+</button></div>
+      <button class="btn ghost sm" onclick="fzRefreshGroups()" title="Pone en este día la versión de grupos en uso"><i class="ti ti-refresh"></i>Grupos en uso</button>
+      <button class="btn danger sm" onclick="fzDeleteSession()" aria-label="Borrar día"><i class="ti ti-trash"></i></button>
+    </div>
+    <div class="fz-sumrow"><span class="muted">${done}/${tot} completos</span><span style="color:var(--ok)">▲ ${up} mejoran</span><span style="color:var(--bad)">▼ ${down} empeoran</span></div></div>`;
+  // tablas (también para corregir a mano)
+  const anyRes=Object.values(sess.results||{}).some(a=>a&&a.length);
+  const open=window.fzTablesOpen==null?anyRes:window.fzTablesOpen;
+  h+=`<details class="fz-tables"${open?' open':''} ontoggle="window.fzTablesOpen=this.open"><summary><i class="ti ti-table"></i>Tiempos del día<small>se rellenan solos con el crono · aquí puedes corregirlos</small></summary>`;
+  (sess.groups||[]).forEach(g=>{
+    const head=`<tr><th>Jugador · Total · Δ</th>${[...Array(n)].map((_,i)=>`<th>V${i+1}</th>`).join('')}</tr>`;
+    const body=(g.subs||[]).map(s=>`<tr class="fz-sub"><td colspan="${n+1}"><span class="fz-sublbl">${esc(s.name)} · ${fzSubLabel(sess,s)}</span></td></tr>`+(s.players||[]).map(pl=>fzRowHTML(sess,pl)).join('')).join('');
+    h+=`<div class="card"><h3><i class="ti ti-table"></i>${esc(g.name)}<small>crono al acabar cada vuelta</small></h3>
+      <div class="fz-wrap" style="margin-top:8px"><table class="fz-table"><thead>${head}</thead><tbody>${body}</tbody></table></div>
+      <p class="fz-hint" style="margin-top:8px;font-size:12px">Para corregir, escribe lo que marcaba el crono: <b>123</b> = 1:23. Debajo sale el parcial de cada vuelta. Δ = frente a su último día completo (total si mismas vueltas; s/v por vuelta si cambiaron).</p></div>`;
+  });
+  h+='</details>';
+  return h;
+}
+function fzRowHTML(sess,pl){
+  const p=byId(pl.id), name=p?short(p):pl.name, k=fzCalc(sess,pl.id), arr=(sess.results||{})[pl.id]||[], prev=fzPrev(sess,pl.id);
+  const cells=[...Array(k.n)].map((_,i)=>`<td><input class="fz-in${k.bad[i]?' bad':''}" inputmode="numeric" autocomplete="off" value="${arr[i]!=null?fzFmt(arr[i]):''}" data-pid="${pl.id}" data-i="${i}" onchange="fzInput(this)" onkeydown="fzKey(event,this)" onfocus="this.select()"><span class="fz-split" id="fzs-${pl.id}-${i}">${k.splits[i]!=null?fzFmt(k.splits[i]):''}</span></td>`).join('');
+  return `<tr><td class="fz-pcell"><div class="fz-pn">${esc(name)}</div><div class="fz-meta"><span class="fz-total" id="fzt-${pl.id}">${k.total!=null?fzFmt(k.total):'–'}</span><span id="fzd-${pl.id}">${fzDeltaHTML(fzDelta(k,prev),prev)}</span></div></td>${cells}</tr>`;
+}
+function fzUpdateRow(sess,pid){
+  const k=fzCalc(sess,pid);
+  $$(`#s-fisico input.fz-in[data-pid="${pid}"]`).forEach(inp=>{ const i=+inp.dataset.i; inp.classList.toggle('bad',!!k.bad[i]); const sp=$(`#fzs-${pid}-${i}`); if(sp) sp.textContent=k.splits[i]!=null?fzFmt(k.splits[i]):''; });
+  const t=$('#fzt-'+pid); if(t) t.textContent=k.total!=null?fzFmt(k.total):'–';
+  const prev=fzPrev(sess,pid), d=$('#fzd-'+pid); if(d) d.innerHTML=fzDeltaHTML(fzDelta(k,prev),prev);
+}
+window.fzInput=function(inp){
+  const sess=fzSessions().find(s=>s._id===fzSelId); if(!sess) return;
+  const pid=inp.dataset.pid, i=+inp.dataset.i, v=fzParse(inp.value);
+  if(Number.isNaN(v)){ inp.classList.add('bad'); say('Tiempo no válido: escribe 123 para 1:23'); return; }
+  sess.results=sess.results||{};
+  const arr=[...(sess.results[pid]||[])]; while(arr.length<=i) arr.push(null); arr[i]=v;
+  while(arr.length&&arr[arr.length-1]==null) arr.pop();
+  sess.results[pid]=arr; inp.value=v==null?'':fzFmt(v);
+  fzUpdateRow(sess,pid);
+  write(()=>updateDoc(tdoc('fisicoSessions',sess._id),{['results.'+pid]:arr}),'Tiempo guardado');
+};
+window.fzKey=function(e,inp){
+  if(e.key!=='Enter') return; e.preventDefault();
+  const all=$$('#s-fisico input.fz-in'), nx=all[all.indexOf(inp)+1];
+  if(nx) nx.focus(); else inp.blur();
+};
+window.fzSelect=id=>{ fzSelId=id; window.fzTablesOpen=null; renderFisico(true); };
+window.fzCreateSession=function(){
+  const c=fzCfg();
+  if(!fzHasPlayers(c)){ say('Primero revisa los grupos'); fzTab='grupos'; renderFisico(true); return; }
+  const fecha=$('#fzNewF').value||todayISO(), vueltas=clamp(parseInt($('#fzNewV').value,10)||c.vueltas||4,1,30);
+  const id='f'+uid(), data={fecha,vueltas,...fzSnapshot(),results:{},ts:Date.now()};
+  // id propio + copia local inmediata: el día nuevo queda seleccionado aunque la sincronización tarde
+  T().fisicoSessions=[...(T().fisicoSessions||[]).filter(x=>x._id!==id),{...data,_id:id}];
+  fzSelId=id; renderFisico(true);
+  write(()=>setDoc(tdoc('fisicoSessions',id),data),'Día creado');
+};
+window.fzSetVueltas=function(d){
+  const sess=fzSessions().find(s=>s._id===fzSelId); if(!sess) return;
+  const n=clamp((sess.vueltas||1)+d,1,30); if(n===sess.vueltas) return;
+  sess.vueltas=n; renderFisico(true);
+  write(()=>updateDoc(tdoc('fisicoSessions',sess._id),{vueltas:n}),'Vueltas cambiadas');
+};
+window.fzRefreshGroups=function(){
+  const sess=fzSessions().find(s=>s._id===fzSelId); if(!sess) return;
+  if(!fzHasPlayers(fzCfg())){ say('No hay grupos guardados'); return; }
+  const snap=fzSnapshot();
+  if(!confirm(`¿Poner en este día los grupos de «${snap.versionName}»? Los tiempos ya apuntados se mantienen.`)) return;
+  Object.assign(sess,snap); renderFisico(true);
+  write(()=>updateDoc(tdoc('fisicoSessions',sess._id),snap),'Grupos actualizados');
+};
+window.fzDeleteSession=function(){
+  const sess=fzSessions().find(s=>s._id===fzSelId); if(!sess) return;
+  if(!confirm(`¿Borrar el día ${fzShortDate(sess.fecha)} y todos sus tiempos? También desaparece para tu compañero.`)) return;
+  T().fisicoSessions=T().fisicoSessions.filter(x=>x._id!==sess._id); fzSelId=null; renderFisico(true);
+  write(()=>deleteDoc(tdoc('fisicoSessions',sess._id)),'Día borrado');
+};
+
+/* ── evolución ── */
+function fzSpark(vals){
+  if(vals.length<2) return '<span class="faint">–</span>';
+  const W=60,H=24,p=3,mn=Math.min(...vals),mx=Math.max(...vals),rg=mx-mn||1;
+  const pts=vals.map((v,i)=>[p+i*(W-2*p)/(vals.length-1),p+(v-mn)/rg*(H-2*p)]);   // más rápido = más arriba
+  const cl=vals[vals.length-1]<=vals[0]?'var(--ok)':'var(--bad)', l=pts[pts.length-1];
+  return `<svg width="${W}" height="${H}" class="fz-spark"><polyline points="${pts.map(x=>x.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${cl}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${l[0].toFixed(1)}" cy="${l[1].toFixed(1)}" r="2.5" fill="${cl}"/></svg>`;
+}
+function fzEvolucionHTML(){
+  const ss=fzSessions(); if(!ss.length) return `<div class="empty"><i class="ti ti-chart-line"></i><b>Sin días de físico todavía</b>Cuando haya al menos dos días verás aquí quién mejora.</div>`;
+  const v=fzActive(fzCfg()), ps=T().players, seen=new Set(), blocks=[];
+  (v?.groups||[]).forEach(g=>(g.subs||[]).forEach(s=>{ const ids=(s.players||[]).filter(id=>!seen.has(id)&&byId(id)); ids.forEach(id=>seen.add(id)); if(ids.length) blocks.push({label:`${g.name} · ${s.name}`,ids}); }));
+  const rest=ps.filter(p=>!seen.has(p._id)&&fzSeries(p._id).length).map(p=>p._id); if(rest.length) blocks.push({label:'Sin grupo actual',ids:rest});
+  const pcts=[];
+  const row=id=>{
+    const p=byId(id), s=fzSeries(id);
+    if(!s.length) return `<tr><td class="fz-pcell"><div class="fz-pn">${esc(short(p))}</div></td><td colspan="5" class="faint" style="font-size:13px;padding-top:9px">Sin días completos</td></tr>`;
+    const f=s[0], l=s[s.length-1], pct=s.length>1?(f.ritmo-l.ritmo)/f.ritmo*100:null; if(pct!=null) pcts.push(pct);
+    const pc=pct==null?'<span class="fz-delta eq">–</span>':`<span class="fz-delta ${pct>0.05?'up':pct<-0.05?'down':'eq'}">${pct>0?'▲':pct<0?'▼':''} ${Math.abs(pct).toFixed(1)}%</span>`;
+    return `<tr><td class="fz-pcell"><div class="fz-pn">${esc(short(p))}</div></td><td style="padding-top:9px">${s.length}</td><td style="padding-top:6px">${fzSpark(s.map(x=>x.ritmo))}</td><td style="padding-top:9px">${fzFmt(f.ritmo,1)}</td><td style="padding-top:9px;font-weight:700">${fzFmt(l.ritmo,1)}</td><td style="padding-top:9px">${pc}</td></tr>`;
+  };
+  const body=blocks.map(b=>`<tr class="fz-sub"><td colspan="6"><span class="fz-sublbl">${esc(b.label)}</span></td></tr>${b.ids.map(row).join('')}`).join('');
+  const avg=pcts.length?pcts.reduce((a,b)=>a+b,0)/pcts.length:null;
+  return `<div class="stats" style="grid-template-columns:repeat(2,1fr)">
+      <div class="stat"><b>${ss.length}</b><span>Días de físico</span></div>
+      <div class="stat"><b>${ss[ss.length-1].vueltas}</b><span>Vueltas actuales</span></div>
+      <div class="stat"><b style="color:${avg==null?'inherit':avg>=0?'var(--ok)':'var(--bad)'}">${avg==null?'–':(avg>=0?'+':'')+avg.toFixed(1)+'%'}</b><span>Mejora media de ritmo</span></div>
+      <div class="stat"><b>${pcts.filter(x=>x>0).length}/${pcts.length}</b><span>Jugadores que mejoran</span></div>
+    </div>
+    <div class="card" style="margin-top:12px"><h3><i class="ti ti-chart-line"></i>Ritmo por vuelta</h3>
+      <p class="fz-hint" style="margin-top:6px">Ritmo = tiempo total ÷ vueltas, para comparar días con distinto número de vueltas. Mejora = del primer día completo al último.</p>
+      <div class="fz-wrap" style="margin-top:8px"><table class="fz-table"><thead><tr><th>Jugador</th><th>Días</th><th>Evolución</th><th>1º</th><th>Último</th><th>Mejora</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
+}
+
+/* ── grupos y versiones (borrador; «Guardar» lo sube) ── */
+function fzWorking(){
+  if(!fzDraftDirty){ const c=fzCfg(); fzDraft=c?JSON.parse(JSON.stringify(c)):null; }
+  if(fzDraft&&!fzDraft.versions.some(v=>v.id===fzVerSel)) fzVerSel=fzDraft.active;
+  return fzDraft;
+}
+const fzVer=()=>fzDraft.versions.find(v=>v.id===fzVerSel)||fzActive(fzDraft);
+function fzGruposHTML(){
+  const c=fzWorking(), ps=T().players;
+  if(!c) return ps.length?`<div class="empty"><i class="ti ti-loader"></i><b>Preparando los grupos…</b></div>`:`<div class="empty"><i class="ti ti-users"></i><b>Sin jugadores</b>Añade la plantilla y aquí aparecerán los grupos.</div>`;
+  const ver=fzVer(), where={};
+  ver.groups.forEach((g,gi)=>g.subs.forEach((s,si)=>s.players.forEach(id=>{ where[id]=`G${gi+1}·S${si+1}`; })));
+  const unassigned=ps.filter(p=>!where[p._id]), sorted=[...ps].sort((a,b)=>short(a).localeCompare(short(b),'es'));
+  let h='';
+  if(c.avisos?.length) h+=`<div class="alert warn"><i class="ti ti-user-search"></i><span style="flex:1">No he encontrado en la plantilla a <b>${c.avisos.map(esc).join(', ')}</b>. Revisa su nombre o apodo en Plantilla y añádelos aquí a mano.</span><button class="btn soft sm" onclick="fzClearAvisos()">Entendido</button></div>`;
+  if(fzDraftDirty) h+=`<div class="alert warn"><i class="ti ti-alert-circle"></i><span>Cambios sin guardar. Pulsa «Guardar cambios» abajo.</span></div>`;
+  h+=`<div class="card"><h3><i class="ti ti-versions"></i>Versiones de grupos</h3>
+    <div class="chipbar" style="margin-top:10px">${c.versions.map(v=>`<button class="chip${v.id===ver.id?' on':''}" onclick="fzVerSelect('${v.id}')">${esc(v.nombre)}${v.id===c.active?' <span class="tag ok" style="font-size:11px">en uso</span>':''}</button>`).join('')}</div>
+    <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:4px">
+      ${ver.id!==c.active?`<button class="btn accent sm" onclick="fzVerUse()"><i class="ti ti-check"></i>Usar esta</button>`:''}
+      <button class="btn ghost sm" onclick="fzVerNew()"><i class="ti ti-copy"></i>Nueva versión</button>
+      <button class="btn soft sm" onclick="fzVerRename()"><i class="ti ti-pencil"></i>Renombrar</button>
+      ${c.versions.length>1&&ver.id!==c.active?`<button class="btn danger sm" onclick="fzVerDel()"><i class="ti ti-trash"></i>Borrar</button>`:''}
+    </div>
+    <p class="fz-hint" style="margin-top:8px">«Nueva versión» copia la que estás viendo para que la cambies sin perder la anterior. La versión <b>en uso</b> es la que se aplica a los días nuevos; cada día guarda los grupos con los que se corrió.</p>
+    <div class="grid2" style="margin-top:10px"><div><label class="f">Vueltas por defecto</label><input type="number" inputmode="numeric" min="1" max="30" value="${c.vueltas||4}" oninput="fzSetCfg(this.value)"></div><div></div></div></div>`;
+  ver.groups.forEach((g,gi)=>{
+    h+=`<div class="card"><div class="row" style="gap:8px"><input value="${esc(g.name)}" oninput="fzSetName(${gi},-1,this.value)" style="font-weight:700" aria-label="Nombre del grupo"><button class="btn danger sm" onclick="fzDelGroup(${gi})" aria-label="Borrar grupo"><i class="ti ti-trash"></i></button></div>`;
+    g.subs.forEach((s,si)=>{
+      const opts=sorted.filter(p=>!s.players.includes(p._id)).map(p=>`<option value="${p._id}">${esc(short(p))}${where[p._id]?` (en ${where[p._id]})`:''}</option>`).join('');
+      h+=`<div class="fz-subbox"><div class="fz-subgrid">
+          <div><label class="f">Subgrupo</label><input value="${esc(s.name)}" oninput="fzSetName(${gi},${si},this.value)"></div>
+          <div><label class="f">Sale en</label><input inputmode="numeric" value="${fzFmt(s.offset||0)}" onchange="fzSetOffset(${gi},${si},this)" onfocus="this.select()"></div>
+          <button class="btn danger sm" style="height:42px;justify-content:center;padding:0" onclick="fzDelSub(${gi},${si})" aria-label="Quitar subgrupo"><i class="ti ti-x"></i></button></div>
+        <div style="margin-top:10px">${s.players.map(id=>{ const p=byId(id); return `<span class="fz-pchip">${esc(p?short(p):'(borrado)')}<button onclick="fzRemove(${gi},${si},'${id}')" aria-label="Quitar">×</button></span>`; }).join('')||'<span class="faint" style="font-size:13px">Sin jugadores</span>'}</div>
+        <select onchange="fzAdd(${gi},${si},this.value)" style="margin-top:6px;font-size:14px;padding:8px 32px 8px 10px"><option value="">+ Añadir o mover jugador…</option>${opts}</select></div>`;
+    });
+    h+=`<button class="btn ghost sm" style="margin-top:10px" onclick="fzAddSub(${gi})"><i class="ti ti-plus"></i>Subgrupo</button></div>`;
+  });
+  h+=`<button class="btn ghost block" style="margin-top:12px" onclick="fzAddGroup()"><i class="ti ti-plus"></i>Añadir grupo</button>`;
+  if(unassigned.length) h+=`<div class="card" style="margin-top:12px"><h3><i class="ti ti-user-question"></i>Sin grupo en esta versión <small>${unassigned.length}</small></h3><div style="margin-top:8px">${unassigned.map(p=>`<span class="fz-pchip" style="padding-right:10px">${esc(short(p))}</span>`).join('')}</div></div>`;
+  h+=`<div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><button class="btn accent" onclick="fzSaveCfg()"${fzDraftDirty?'':' disabled'}><i class="ti ti-device-floppy"></i>Guardar cambios</button>${fzDraftDirty?'<button class="btn soft" onclick="fzDiscard()">Descartar</button>':''}</div>`;
+  return h;
+}
+function fzEdit(fn,rerender){ if(!fzWorking()) return; fn(fzDraft); fzDraftDirty=true; if(rerender) renderFisico(true); }
+const fzG=()=>fzVer().groups;
+window.fzSetCfg=v=>fzEdit(c=>{ c.vueltas=clamp(parseInt(v,10)||4,1,30); });
+window.fzSetName=(gi,si,v)=>fzEdit(()=>{ if(si<0) fzG()[gi].name=v; else fzG()[gi].subs[si].name=v; });
+window.fzSetOffset=(gi,si,inp)=>{ let v=fzParse(inp.value); if(v==null||Number.isNaN(v)) v=0; inp.value=fzFmt(v); fzEdit(()=>{ fzG()[gi].subs[si].offset=v; }); };
+window.fzAdd=(gi,si,id)=>{ if(!id) return; fzEdit(()=>{ fzG().forEach(g=>g.subs.forEach(s=>{ s.players=s.players.filter(x=>x!==id); })); fzG()[gi].subs[si].players.push(id); },true); };
+window.fzRemove=(gi,si,id)=>fzEdit(()=>{ const s=fzG()[gi].subs[si]; s.players=s.players.filter(x=>x!==id); },true);
+window.fzAddSub=gi=>fzEdit(()=>{ const subs=fzG()[gi].subs, last=subs[subs.length-1]; subs.push({name:`Subgrupo ${subs.length+1}`,offset:last?(last.offset||0)+20:0,players:[]}); },true);
+window.fzDelSub=(gi,si)=>{ fzWorking(); const s=fzG()[gi].subs[si]; if(s.players.length&&!confirm(`¿Quitar ${s.name}? Sus jugadores quedarán sin grupo.`)) return; fzEdit(()=>{ fzG()[gi].subs.splice(si,1); },true); };
+window.fzAddGroup=()=>fzEdit(()=>{ fzG().push({name:`Grupo ${fzG().length+1}`,subs:[{name:'Subgrupo 1',offset:0,players:[]}]}); },true);
+window.fzDelGroup=gi=>{ if(!confirm('¿Borrar este grupo entero de esta versión?')) return; fzEdit(()=>{ fzG().splice(gi,1); },true); };
+window.fzVerSelect=id=>{ fzWorking(); fzVerSel=id; renderFisico(true); };
+window.fzVerNew=function(){
+  fzWorking(); const src=fzVer();
+  const name=prompt('Nombre de la nueva versión',`Versión ${fzDraft.versions.length+1} · ${fzShortDate(todayISO())}`); if(name===null) return;
+  const v={id:'v'+uid(),nombre:name.trim()||`Versión ${fzDraft.versions.length+1}`,ts:Date.now(),groups:JSON.parse(JSON.stringify(src.groups))};
+  fzEdit(c=>{ c.versions.push(v); }); fzVerSel=v.id; fzSaveCfg('Versión creada: cámbiala y guarda');
+};
+window.fzVerUse=()=>{ fzEdit(c=>{ c.active=fzVerSel; }); fzSaveCfg(`«${fzVer().nombre}» en uso para los días nuevos`); };
+window.fzVerRename=()=>{ fzWorking(); const v=fzVer(); const n=prompt('Nuevo nombre',v.nombre); if(n===null||!n.trim()) return; fzEdit(()=>{ fzVer().nombre=n.trim(); }); fzSaveCfg('Versión renombrada'); };
+window.fzVerDel=()=>{ fzWorking(); const v=fzVer(); if(v.id===fzDraft.active) return; if(!confirm(`¿Borrar «${v.nombre}»? Los días ya creados conservan sus grupos.`)) return; fzEdit(c=>{ c.versions=c.versions.filter(x=>x.id!==v.id); }); fzVerSel=fzDraft.active; fzSaveCfg('Versión borrada'); };
+window.fzClearAvisos=()=>{ fzEdit(c=>{ c.avisos=[]; }); fzSaveCfg('Aviso quitado'); };
+window.fzSaveCfg=async function(msg){
+  if(!fzDraft) return;
+  const data=JSON.parse(JSON.stringify(fzDraft));
+  const ok=await write(async()=>{ await setDoc(doc(db,'teams',team,'fisico','config'),data); return true; },'Grupos guardados');
+  if(ok){ T().fisico=data; fzDraftDirty=false; renderFisico(true); say(typeof msg==='string'?msg:'Grupos guardados para los dos'); }
+};
+window.fzDiscard=()=>{ fzDraftDirty=false; renderFisico(true); };
+
+/* ═══════════════ CRONO EN DIRECTO ═══════════════ */
+// El crono arranca con «Salida Subgrupo 1». Cada subgrupo siguiente sale cuando pulsas su «Salida»: sus vueltas se cuentan desde ese momento.
+// Estado (se guarda en el móvil para sobrevivir a recargas):
+// {team,sid,gname,fecha,n,subs:[{name,plan,offset|null,ids}],names,phase:'ready'|'run'|'end',startTs,results,undo,fired,lastDep}
+let fzL=null, fzTickId=null, fzAC=null, fzWL=null, fzTiles={}, fzGoUntil=0, fzGoName='';
+try{ const s=JSON.parse(localStorage.getItem(FZ_LIVE_KEY)||'null'); if(s&&s.phase==='run'&&Array.isArray(s.subs)) fzL=s; else localStorage.removeItem(FZ_LIVE_KEY); }catch(e){}
+const fzLiveEl=document.createElement('div'); fzLiveEl.className='fz-live'; fzLiveEl.id='fzLive'; document.body.appendChild(fzLiveEl);
+const fzPillEl=document.createElement('button'); fzPillEl.className='fz-pill'; fzPillEl.id='fzPill'; document.body.appendChild(fzPillEl);
+fzPillEl.onclick=()=>fzLiveOpen();
+function fzLiveSave(){ try{ if(fzL&&fzL.phase==='run') localStorage.setItem(FZ_LIVE_KEY,JSON.stringify(fzL)); }catch(e){} }
+const fzRunning=()=>!!fzL&&fzL.phase==='run';
+const fzNow=()=>fzL?(Date.now()-fzL.startTs)/1000:0;
+const fzR1=x=>Math.round(x*10)/10;
+function fzAudio(){ try{ if(!fzAC) fzAC=new (window.AudioContext||window.webkitAudioContext)(); if(fzAC.state==='suspended') fzAC.resume(); }catch(e){} }
+function fzBeep(f,d,vol,delay){ if(!fzAC) return; try{ const o=fzAC.createOscillator(), g=fzAC.createGain(), t0=fzAC.currentTime+(delay||0); o.type='square'; o.frequency.value=f; g.gain.setValueAtTime(vol||.18,t0); g.gain.exponentialRampToValueAtTime(.0001,t0+d); o.connect(g); g.connect(fzAC.destination); o.start(t0); o.stop(t0+d+.02); }catch(e){} }
+const fzBuzz=p=>{ try{ navigator.vibrate?.(p); }catch(e){} };
+async function fzWake(on){ try{ if(on){ if(!fzWL&&navigator.wakeLock){ fzWL=await navigator.wakeLock.request('screen'); fzWL.addEventListener('release',()=>{ fzWL=null; }); } } else if(fzWL){ await fzWL.release(); fzWL=null; } }catch(e){} }
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&fzRunning()){ fzWake(true); fzTick(); } });
+addEventListener('beforeunload',e=>{ if(fzRunning()){ e.preventDefault(); e.returnValue=''; } });
+// aviso que suena una sola vez; si su momento pasó hace rato (p. ej. tras recargar) solo se marca
+function fzFire(key,at,t,fn){ if(fzL.fired.includes(key)) return; fzL.fired.push(key); fzLiveSave(); if(t-at<2) fn(); }
+const fzSessOf=L=>(D[L.team].fisicoSessions||[]).find(x=>x._id===L.sid);
+const fzSubOf=pid=>fzL.subs.find(s=>s.ids.includes(pid));
+const fzOffOf=pid=>{ const s=fzSubOf(pid); return s?s.offset:null; };
+const fzNextSub=()=>fzL.subs.find(s=>s.offset==null);
+const fzAllIds=()=>fzL.subs.flatMap(s=>s.ids);
+
+window.fzLivePrepare=function(gi){
+  if(fzRunning()){ fzLiveOpen(); return; }
+  const sess=fzSessions().find(s=>s._id===fzSelId); if(!sess) return; const g=(sess.groups||[])[gi]; if(!g) return;
+  const subs=(g.subs||[]).map(s=>({name:s.name,plan:s.offset||0,offset:null,ids:(s.players||[]).map(p=>p.id)})).filter(s=>s.ids.length);
+  if(!subs.length){ say('Este grupo no tiene jugadores'); return; }
+  const names={};
+  (g.subs||[]).forEach(s=>(s.players||[]).forEach(p=>{ const pl=byId(p.id); names[p.id]=pl?short(pl):p.name; }));
+  fzL={team,sid:sess._id,gname:g.name,fecha:sess.fecha,n:sess.vueltas||1,subs,names,phase:'ready',startTs:0,results:{},undo:[],fired:[],lastDep:0};
+  fzLiveShow();
+};
+window.fzLiveOpen=function(){
+  if(!fzL) return;
+  if(team!==fzL.team){ team=fzL.team; localStorage.setItem('vestuario-team',team); fzOnTeam(); }
+  if(screen!=='fisico') go('fisico');
+  fzLiveShow();
+};
+function fzLiveShow(){ fzLiveEl.classList.add('on'); document.body.style.overflow='hidden'; fzLiveBuild(); fzPill(); }
+window.fzLiveHide=function(){ fzLiveEl.classList.remove('on'); document.body.style.overflow=''; if(fzL&&fzL.phase==='ready') fzL=null; fzPill(); if(screen==='fisico') renderFisico(true); };
+function fzLiveClose(){ fzTickStop(); fzWake(false); fzL=null; try{ localStorage.removeItem(FZ_LIVE_KEY); }catch(e){} fzLiveEl.classList.remove('on'); fzLiveEl.innerHTML=''; document.body.style.overflow=''; fzPill(); if(screen==='fisico') renderFisico(true); }
+window.fzLiveClose=fzLiveClose;
+// guarda en el día la salida real de un subgrupo (o la quita si offset es null)
+function fzPersistDep(s){
+  const L=fzL, sess=fzSessOf(L), upd={};
+  s.ids.forEach(id=>{ upd['salida.'+id]=s.offset; if(sess){ sess.salida=sess.salida||{}; sess.salida[id]=s.offset; } });
+  write(()=>updateDoc(doc(db,'teams',L.team,'fisicoSessions',L.sid),upd),'Salida guardada');
+}
+// «Salida Subgrupo 1»: arranca el crono
+window.fzLiveStart=function(){
+  const L=fzL; if(!L||L.phase!=='ready') return;
+  const sess=fzSessOf(L); if(!sess){ say('Ese día ya no existe'); fzLiveClose(); return; }
+  const ids=fzAllIds(), had=ids.some(id=>((sess.results||{})[id]||[]).length);
+  if(had&&!confirm(`${L.gname} ya tiene tiempos este día. Si empiezas, se borran y se cronometra de nuevo. ¿Seguir?`)) return;
+  fzAudio(); L.n=sess.vueltas||L.n;
+  L.startTs=Date.now(); L.phase='run'; L.lastDep=Date.now();
+  L.subs.forEach((s,k)=>{ s.offset=k===0?0:null; });
+  const upd={}; sess.results=sess.results||{}; sess.salida=sess.salida||{};
+  ids.forEach(id=>{ L.results[id]=[]; const off=L.subs[0].ids.includes(id)?0:null;
+    upd['results.'+id]=[]; upd['salida.'+id]=off; sess.results[id]=[]; sess.salida[id]=off; });
+  write(()=>updateDoc(doc(db,'teams',L.team,'fisicoSessions',L.sid),upd),'Crono en marcha');
+  fzGoUntil=Date.now()+2500; fzGoName=L.subs[0].name; fzBeep(1180,.5,.22); fzBuzz([90,60,90]);
+  fzLiveSave(); fzWake(true); fzLiveBuild(); fzTickStart(); fzTick();
+};
+// «Salida Subgrupo N»: ese subgrupo empieza a contar desde ahora
+window.fzDepart=function(){
+  const L=fzL; if(!fzRunning()) return; const s=fzNextSub(); if(!s) return;
+  if(Date.now()-L.lastDep<3000){ say('Espera un segundo: acabas de dar una salida'); return; }
+  fzAudio(); s.offset=fzR1(fzNow()); L.lastDep=Date.now(); L.undo.push({type:'dep',k:L.subs.indexOf(s)});
+  fzLiveSave(); fzPersistDep(s);
+  fzGoUntil=Date.now()+2500; fzGoName=s.name; fzBeep(1180,.5,.22); fzBuzz([90,60,90]);
+  fzUndoLabel(); fzTick();
+};
+function fzTileState(pid,t){
+  const L=fzL, arr=L.results[pid]||[], off=fzOffOf(pid), n=L.n;
+  if(off==null) return {cls:'wait',laps:0,info:'esperando salida'};
+  if(arr.length>=n) return {cls:'done',laps:n,info:`✓ ${fzFmt(arr[n-1]-off)}`};
+  if(!arr.length) return {cls:'run',laps:0,info:`en pista · ${fzFmt(t-off)}`};
+  const prev=arr.length>1?arr[arr.length-2]:off;
+  return {cls:'run',laps:arr.length,info:`V${arr.length} · ${fzFmt(arr[arr.length-1]-prev)}`};
+}
+function fzPaintTile(pid,t){
+  const el=fzTiles[pid]; if(!el) return;
+  const st=fzTileState(pid,t), sig=st.cls+'|'+st.laps+'|'+st.info;
+  if(el.dataset.sig===sig) return; el.dataset.sig=sig;
+  el.classList.remove('wait','run','done'); el.classList.add(st.cls);
+  el.querySelector('.lv-dots').innerHTML=[...Array(fzL.n)].map((_,i)=>`<i class="${i<st.laps?'on':''}"></i>`).join('');
+  el.querySelector('.lv-info').textContent=st.info;
+}
+function fzLiveBuild(){
+  const L=fzL; if(!L){ fzLiveEl.innerHTML=''; return; }
+  const top=`<div class="lv-top"><button class="lv-iconbtn" onclick="fzLiveHide()" aria-label="Ocultar el crono"><i class="ti ti-chevron-down"></i></button>
+      <div class="lv-title">${esc(L.gname)} · ${L.n} vueltas<small>${fzShortDate(L.fecha)} · ${TEAMS[L.team].label}</small></div></div>`;
+  if(L.phase==='ready'){
+    const sess=fzSessOf(L)||{}, had=fzAllIds().some(id=>((sess.results||{})[id]||[]).length);
+    fzLiveEl.innerHTML=`<div class="lv-inner">${top}
+      <div class="lv-body lv-ready">
+        <button class="lv-play" onclick="fzLiveStart()" aria-label="Salida ${esc(L.subs[0].name)}"><i class="ti ti-player-play-filled"></i></button>
+        <p style="text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700">Salida ${esc(L.subs[0].name)}</p>
+        <p class="fz-hint" style="text-align:center;margin-bottom:12px">Púlsalo justo cuando salgan: arranca el crono.</p>
+        ${had?`<div class="alert warn"><i class="ti ti-alert-triangle"></i><span>Este grupo ya tiene tiempos este día: si empiezas se borran y se vuelve a cronometrar.</span></div>`:''}
+        ${L.subs.map((s,k)=>`<div class="lv-plan"><b>${k+1}</b><div><span>${esc(s.name)}${k?` <small style="display:inline">· previsto ${fzFmt(s.plan)}</small>`:''}</span><small>${s.ids.map(id=>esc(L.names[id])).join(', ')}</small></div></div>`).join('')}
+        <p class="fz-hint" style="margin-top:12px">Después saldrá un botón «Salida» para cada subgrupo: púlsalo cuando salgan y su tiempo cuenta desde ahí (si salen en el 0:25 en vez del 0:20, no pasa nada). Toca el nombre de cada jugador cada vez que pase por tu esquina. Dos toques seguidos al mismo (menos de ${FZ_MIN_LAP} s) no cuentan, y siempre puedes deshacer el último.</p>
+      </div></div>`;
+    return;
+  }
+  if(L.phase==='end'){ fzLiveEl.innerHTML=`<div class="lv-inner">${top}${fzSummaryHTML()}</div>`; return; }
+  fzLiveEl.innerHTML=`<div class="lv-inner">${top}
+    <div class="lv-clock" id="lvClock">0:00</div>
+    <div class="lv-status" id="lvStatus"></div>
+    <button class="lv-dep" id="lvDep" onclick="fzDepart()"><i class="ti ti-flag-filled"></i><span id="lvDepTxt"></span></button>
+    <div class="lv-body" id="lvBody">${L.subs.map((s,k)=>`<div class="lv-sub"><h4><span>${esc(s.name)}</span><small id="lvSubInfo${k}"></small></h4>
+      <div class="lv-grid">${s.ids.map(id=>`<button class="lv-tile" data-pid="${id}"><span class="lv-name">${esc(L.names[id])}</span><span class="lv-dots"></span><span class="lv-info"></span></button>`).join('')}</div></div>`).join('')}</div>
+    <div class="lv-bar"><button class="btn ghost" id="lvUndo" onclick="fzLiveUndo()"><i class="ti ti-arrow-back-up"></i><span id="lvUndoTxt">Deshacer</span></button><button class="btn danger" onclick="fzLiveFinish(false)"><i class="ti ti-player-stop-filled"></i>Terminar</button></div></div>`;
+  fzTiles={}; fzLiveEl.querySelectorAll('.lv-tile').forEach(el=>{ fzTiles[el.dataset.pid]=el; });
+  $('#lvBody').addEventListener('click',e=>{ const b=e.target.closest('.lv-tile'); if(b) fzLiveTap(b.dataset.pid,b); });
+  fzUndoLabel(); fzTick();
+}
+function fzUndoLabel(){
+  const b=$('#lvUndo'); if(!b) return; const u=fzL.undo[fzL.undo.length-1];
+  b.disabled=!u; $('#lvUndoTxt').textContent=!u?'Deshacer':u.type==='dep'?`Deshacer salida ${fzL.subs[u.k].name}`:`Deshacer ${fzL.names[u.pid]} V${u.i+1}`;
+}
+function fzTickStart(){ if(!fzTickId) fzTickId=setInterval(fzTick,100); }
+function fzTickStop(){ clearInterval(fzTickId); fzTickId=null; }
+function fzTick(){
+  const L=fzL; if(!fzRunning()){ fzTickStop(); fzPill(); return; }
+  const t=fzNow(), vis=fzLiveEl.classList.contains('on'), next=fzNextSub();
+  // recordatorio (solo aviso, no da la salida): suena cuando llega la hora prevista de un subgrupo que aún no ha salido
+  L.subs.forEach((s,k)=>{ if(k&&s.offset==null&&t>=s.plan) fzFire('r'+k,s.plan,t,()=>{ fzBeep(880,.12); fzBeep(880,.12,.18,.2); fzBuzz([50,80,50]); }); });
+  if(vis&&$('#lvClock')){
+    const m=Math.floor(t/60), sec=Math.floor(t%60), d=Math.floor((t*10)%10);
+    $('#lvClock').innerHTML=`${m}:${String(sec).padStart(2,'0')}<small>.${d}</small>`;
+    const st=$('#lvStatus'), all=fzAllIds(), fin=all.filter(id=>(L.results[id]||[]).length>=L.n).length;
+    if(Date.now()<fzGoUntil){ st.className='lv-status go'; st.textContent=`¡Sale ${fzGoName}!`; }
+    else if(next){ const late=t>=next.plan; st.className='lv-status'+(t>=next.plan-5?' soon':''); st.textContent=late?`Previsto ${fzFmt(next.plan)} · pulsa la salida cuando salgan`:`${next.name} · previsto en ${fzFmt(next.plan)}`; }
+    else { st.className='lv-status'; st.textContent=`Todos en pista · ${fin}/${all.length} han acabado`; }
+    const dep=$('#lvDep');
+    if(next){ const wait=Date.now()-L.lastDep<3000; dep.style.display=''; dep.disabled=wait; dep.classList.toggle('soon',t>=next.plan-5);
+      $('#lvDepTxt').textContent=`Salida ${next.name}`; }
+    else dep.style.display='none';
+    L.subs.forEach((s,k)=>{ const el=$('#lvSubInfo'+k); if(el) el.textContent=s.offset!=null?`salió en ${fzFmt(s.offset)}`:`previsto ${fzFmt(s.plan)}`; });
+    Object.keys(fzTiles).forEach(pid=>fzPaintTile(pid,t));
+  }
+  fzPill();
+}
+function fzPill(){
+  const show=fzRunning()&&!fzLiveEl.classList.contains('on');
+  fzPillEl.classList.toggle('on',show);
+  if(show) fzPillEl.innerHTML=`<i class="ti ti-stopwatch"></i>${fzFmt(fzNow())} · ${esc(fzL.gname)}`;
+}
+function fzNope(el,msg){ el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope'); fzBuzz([20,40,20]); say(msg); }
+function fzLiveTap(pid,el){
+  const L=fzL; if(!fzRunning()) return; fzAudio();
+  const t=fzNow(), off=fzOffOf(pid), arr=L.results[pid]||(L.results[pid]=[]), name=L.names[pid];
+  if(off==null) return fzNope(el,`${name} todavía no ha salido: pulsa «Salida ${fzSubOf(pid).name}»`);
+  if(arr.length>=L.n) return fzNope(el,`${name} ya ha terminado`);
+  const last=arr.length?arr[arr.length-1]:off;
+  if(t-last<FZ_MIN_LAP) return fzNope(el,arr.length?`Toque doble en ${name}: no cuenta`:`${name} acaba de salir`);
+  const v=fzR1(t); arr.push(v); L.undo.push({type:'lap',pid,i:arr.length-1,v}); fzLiveSave();
+  fzPersist(pid); fzBuzz(35); fzBeep(1500,.05,.1);
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  fzPaintTile(pid,t); fzUndoLabel();
+  if(!fzNextSub()&&fzAllIds().every(id=>(L.results[id]||[]).length>=L.n)) setTimeout(()=>{ if(fzL===L&&L.phase==='run') fzLiveFinish(true); },700);
+}
+function fzPersist(pid){
+  const L=fzL, arr=[...(L.results[pid]||[])], sess=fzSessOf(L);
+  if(sess){ sess.results=sess.results||{}; sess.results[pid]=arr; }
+  write(()=>updateDoc(doc(db,'teams',L.team,'fisicoSessions',L.sid),{['results.'+pid]:arr}),'Vuelta guardada');
+}
+window.fzLiveUndo=function(){
+  const L=fzL; if(!fzRunning()) return; const u=L.undo.pop(); if(!u) return;
+  if(u.type==='dep'){
+    const s=L.subs[u.k];
+    if(s.ids.some(id=>(L.results[id]||[]).length)){ L.undo.push(u); say('Ese subgrupo ya tiene vueltas: deshazlas antes'); return; }
+    s.offset=null; L.lastDep=0; fzLiveSave(); fzPersistDep(s); say(`Deshecha la salida de ${s.name}`);
+  } else {
+    const arr=L.results[u.pid]||[]; if(arr.length===u.i+1&&arr[u.i]===u.v) arr.pop();
+    fzLiveSave(); fzPersist(u.pid); say(`Deshecho: ${L.names[u.pid]} vuelta ${u.i+1}`);
+  }
+  fzUndoLabel(); fzTick();
+};
+window.fzLiveFinish=function(auto){
+  const L=fzL; if(!L) return;
+  const left=fzAllIds().filter(id=>(L.results[id]||[]).length<L.n);
+  if(!auto&&left.length&&!confirm(`Quedan ${left.length} jugador${left.length>1?'es':''} sin acabar (${left.map(id=>L.names[id]).join(', ')}). Se guardan las vueltas que lleven. ¿Terminar?`)) return;
+  L.phase='end'; fzTickStop(); fzWake(false); try{ localStorage.removeItem(FZ_LIVE_KEY); }catch(e){}
+  if(auto){ fzBeep(880,.15); fzBeep(1320,.4,.18,.18); fzBuzz([60,40,60,40,120]); }
+  fzLiveEl.classList.add('on'); fzLiveBuild(); fzPill();
+};
+function fzSummaryHTML(){
+  const L=fzL, sess=fzSessOf(L);
+  const rows=s=>s.ids.map(id=>{
+    const k=sess?fzCalc({...sess,vueltas:L.n},id):null, prev=sess?fzPrev(sess,id):null, laps=(L.results[id]||[]).length;
+    return `<div class="lv-sumrow"><b>${esc(L.names[id])}</b><span>${k&&k.complete?fzFmt(k.total):`${laps}/${L.n} vueltas`}</span><span>${k?fzDeltaHTML(fzDelta(k,prev),prev):''}</span></div>`; }).join('');
+  return `<div class="lv-body"><div class="lv-endh"><i class="ti ti-flag-3"></i><b>${esc(L.gname)} terminado</b><span>Tiempos guardados. Δ = frente a su último día completo.</span></div>
+    ${L.subs.map(s=>`<div class="lv-sub"><h4><span>${esc(s.name)}</span><small>${s.offset!=null?`salió en ${fzFmt(s.offset)}`:'no salió'}</small></h4><div class="card" style="padding:4px 12px">${rows(s)}</div></div>`).join('')}
+    <button class="btn accent block" style="margin-top:14px;min-height:48px" onclick="fzLiveClose()"><i class="ti ti-check"></i>Cerrar</button></div>`;
+}
+if(fzRunning()){ fzTickStart(); fzPill(); }
 
 
 init();
